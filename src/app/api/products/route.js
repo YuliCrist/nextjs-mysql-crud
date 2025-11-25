@@ -80,8 +80,10 @@ export async function POST(request) {
       description: data.get("description"),
       price: data.get("price"),
       id: result.insertId,
+      image: res.secure_url
     });
   } catch (error) {
+    console.error("POST Error:", error);
     return NextResponse.json(
       {
         message: error.message,

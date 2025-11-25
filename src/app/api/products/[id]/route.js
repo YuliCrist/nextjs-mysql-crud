@@ -104,30 +104,32 @@ export async function PUT(request, { params }) {
       });
 
       updateData.image = res.secure_url;
-
-      const result = await conn.query("UPDATE product SET ? WHERE id = ?", [
-        updateData,
-        params.id,
-      ]);
-
-      if (result.affectedRows === 0) {
-        return NextResponse.json(
-          {
-            message: "Producto no encontrado",
-          },
-          {
-            status: 404,
-          }
-        );
-      }
-
-      const updatedProduct = await conn.query(
-        "SELECT * FROM product WHERE id = ?",
-        [params.id]
-      );
-
-      return NextResponse.json(updatedProduct[0]);
     }
+
+    // ESTA PARTE FALTABA - actualizar sin nueva imagen
+    const result = await conn.query("UPDATE product SET ? WHERE id = ?", [
+      updateData,
+      params.id,
+    ]);
+
+    if (result.affectedRows === 0) {
+      return NextResponse.json(
+        {
+          message: "Producto no encontrado",
+        },
+        {
+          status: 404,
+        }
+      );
+    }
+
+    const updatedProduct = await conn.query(
+      "SELECT * FROM product WHERE id = ?",
+      [params.id]
+    );
+
+    return NextResponse.json(updatedProduct[0]);
+
   } catch (error) {
     console.log(error);
     return NextResponse.json(

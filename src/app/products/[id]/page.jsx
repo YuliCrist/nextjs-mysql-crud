@@ -1,4 +1,3 @@
-'use client';  
 import Buttons from "./Buttons";
 import { conn } from "@/libs/mysql";
 
