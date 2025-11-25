@@ -1,3 +1,4 @@
- import newPage from '@/app/new/page'
+'use client';
+import newPage from '@/app/new/page'
 
 export default newPage
