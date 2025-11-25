@@ -1,5 +1,4 @@
-'use client';  
-import ProductCard from "@/components/ProductCard";
+ import ProductCard from "@/components/ProductCard";
 import {conn} from '@/libs/mysql'
 
 async function loadProducts() {
